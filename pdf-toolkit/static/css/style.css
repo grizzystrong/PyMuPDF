@@ -1,0 +1,337 @@
+/* ==========================================================================
+   Design tokens
+   ========================================================================== */
+:root {
+  --ink: #14171F;
+  --ink-soft: #4B5160;
+  --paper: #FFFFFF;
+  --surface: #F4F5F8;
+  --surface-strong: #E9EBF0;
+  --border: #DDE0E6;
+
+  --merge: #3654FF;
+  --merge-soft: #EAEDFF;
+  --split: #E2670F;
+  --split-soft: #FFEEE0;
+  --compress: #0F9D74;
+  --compress-soft: #E3F7EF;
+
+  --radius: 10px;
+  --shadow-sm: 0 1px 2px rgba(20, 23, 31, 0.06);
+  --shadow-md: 0 8px 24px rgba(20, 23, 31, 0.08);
+
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, .brand-name {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+a { color: var(--merge); }
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+.site-header {
+  border-bottom: 1px solid var(--border);
+  padding: 1.1rem 0;
+}
+.site-header .container {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  justify-content: space-between;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.brand-name {
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+.brand-tag {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+/* ==========================================================================
+   Intro
+   ========================================================================== */
+.intro {
+  padding: 2.4rem 0 1.6rem;
+  max-width: 640px;
+}
+.intro h1 {
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.intro p {
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Tool switch (segmented control)
+   ========================================================================== */
+.tool-switch {
+  display: inline-flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 2px;
+  margin-bottom: 2rem;
+}
+.tool-switch button {
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-size: 0.94rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.tool-switch button:hover { color: var(--ink); }
+.tool-switch button[data-tool="merge"].active { background: var(--merge); color: #fff; }
+.tool-switch button[data-tool="split"].active { background: var(--split); color: #fff; }
+.tool-switch button[data-tool="compress"].active { background: var(--compress); color: #fff; }
+
+/* ==========================================================================
+   Panels
+   ========================================================================== */
+.tool-panel { padding-bottom: 3rem; }
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .panel-grid { grid-template-columns: 1fr; }
+}
+
+.side-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.4rem;
+}
+.side-card h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.side-hint {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  margin-bottom: 0.5rem;
+}
+.tip-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+.tip-list li { padding: 0.3rem 0; border-bottom: 1px dashed var(--border); }
+.tip-list li:last-child { border-bottom: none; }
+.tip-list code {
+  font-family: var(--font-mono);
+  background: var(--surface-strong);
+  padding: 0.1rem 0.4rem;
+  border-radius: 5px;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   Dropzone
+   ========================================================================== */
+.dropzone {
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: center;
+  padding: 2.6rem 1.5rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+}
+.dropzone:hover { border-color: var(--ink-soft); }
+.dropzone:focus-visible {
+  outline: 2px solid var(--merge);
+  outline-offset: 3px;
+}
+.dropzone.dragover {
+  border-color: var(--merge);
+  background: var(--merge-soft);
+  transform: scale(1.005);
+}
+.tool-split .dropzone.dragover { border-color: var(--split); background: var(--split-soft); }
+.tool-compress .dropzone.dragover { border-color: var(--compress); background: var(--compress-soft); }
+
+.dropzone > i {
+  font-size: 1.9rem;
+  color: var(--ink-soft);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.dz-title {
+  margin: 0;
+  font-weight: 600;
+  font-size: 1.02rem;
+}
+.dz-sub {
+  margin: 0.15rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+/* ==========================================================================
+   File pill (single-file tools)
+   ========================================================================== */
+.file-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.9rem;
+  margin-top: 0.85rem;
+  font-size: 0.92rem;
+}
+.file-pill .bi-file-earmark-pdf { color: var(--ink-soft); font-size: 1.1rem; }
+.file-pill .file-size {
+  font-family: var(--font-mono);
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Merge file list
+   ========================================================================== */
+.merge-list { gap: 0.4rem; display: flex; flex-direction: column; }
+.merge-list .list-group-item {
+  border: 1px solid var(--border);
+  border-radius: 8px !important;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.9rem;
+}
+.drag-handle { cursor: grab; color: var(--ink-soft); }
+.drag-handle:active { cursor: grabbing; }
+.merge-order {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  background: var(--surface-strong);
+  border-radius: 5px;
+  padding: 0.05rem 0.4rem;
+  min-width: 1.6rem;
+  text-align: center;
+}
+.merge-name { font-weight: 500; }
+.merge-size { font-family: var(--font-mono); font-size: 0.78rem; }
+.empty-state { color: var(--ink-soft); font-size: 0.9rem; font-style: italic; margin: 0; }
+.sortable-ghost { opacity: 0.4; }
+
+/* ==========================================================================
+   Form controls
+   ========================================================================== */
+.option-group { border: none; padding: 0; margin: 0; }
+.option-group legend {
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0;
+  margin-bottom: 0.45rem;
+  float: none;
+  width: auto;
+}
+.form-check-label { font-size: 0.94rem; }
+
+.quality-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+.quality-option { cursor: pointer; }
+.quality-option input { position: absolute; opacity: 0; pointer-events: none; }
+.quality-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 0.7rem 0.8rem;
+  text-align: center;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.quality-card strong { font-size: 0.94rem; }
+.quality-card small { color: var(--ink-soft); font-size: 0.78rem; }
+.quality-option input:checked + .quality-card {
+  border-color: var(--compress);
+  background: var(--compress-soft);
+}
+.quality-option input:focus-visible + .quality-card {
+  outline: 2px solid var(--compress);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn-tool {
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  padding: 0.55rem 1.2rem;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.btn-tool:disabled { opacity: 0.45; }
+.btn-tool-merge { background: var(--merge); }
+.btn-tool-merge:hover:not(:disabled) { background: #2842D8; color: #fff; }
+.btn-tool-split { background: var(--split); }
+.btn-tool-split:hover:not(:disabled) { background: #C8590C; color: #fff; }
+.btn-tool-compress { background: var(--compress); }
+.btn-tool-compress:hover:not(:disabled) { background: #0C8262; color: #fff; }
+
+/* ==========================================================================
+   Alerts
+   ========================================================================== */
+.alert-slot:empty { display: none; }
+.alert-slot { margin-top: 1rem; }
+.alert-slot .alert { border-radius: 8px; font-size: 0.92rem; }
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.4rem 0 2.4rem;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
